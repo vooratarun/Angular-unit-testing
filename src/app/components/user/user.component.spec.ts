@@ -1,59 +1,47 @@
-import { ComponentFixture, TestBed, fakeAsync, flush, flushMicrotasks, tick, waitForAsync } from "@angular/core/testing";
-import { UserComponent } from "./user.component";
-import { DebugElement } from "@angular/core";
+import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest'
+import { UserComponent } from './user.component'
+import * as rxjsAjax from 'rxjs/ajax'
+import { of } from 'rxjs'
 
+// Validates async username fetch behavior in UserComponent.
+describe('UserComponent', () => {
+  let component: UserComponent
 
+  // Creates a fresh component instance before each test.
+  beforeEach(() => {
+    component = new UserComponent()
+  })
 
-// Validates async username rendering behavior in UserComponent.
-describe("UserComponent",()=>{
-    let fixture:ComponentFixture<UserComponent>
-    let component:UserComponent;
+  afterEach(() => {
+    vi.restoreAllMocks()
+  })
 
-    // Creates a fresh component instance and initializes the template before each test.
-    beforeEach(async ()=>{
+  // Verifies showUserName() sets username from the first user in the API response.
+  it('should show username after showUserName is called', () => {
+    const mockResponse = {
+      response: [{ name: 'Leanne Graham' }],
+    }
+    vi.spyOn(rxjsAjax, 'ajax').mockReturnValue(of(mockResponse) as any)
 
-        await TestBed.configureTestingModule({
-            imports:[UserComponent]
-        }).compileComponents()
+    component.showUserName()
 
-        fixture = TestBed.createComponent(UserComponent)
-        component = fixture.componentInstance;
-        fixture.detectChanges()
-    })
+    expect(component.username).toBe('Leanne Graham')
+  })
 
-    // Uses Jasmine done() to wait for the setTimeout-driven username update.
-    it("should show username after button click - (done)",(done)=>{
-          const buttonElement:HTMLButtonElement = fixture.nativeElement.querySelector("button")
-          buttonElement.click()
+  // Verifies component starts with empty username before any fetch.
+  it('should have empty username initially', () => {
+    expect(component.username).toBe('')
+  })
 
-          setTimeout(()=>{
-            expect(component.username).toBe("Leanne Graham")
-            done()
-          },1000)
+  // Verifies username updates when ajax returns a different user.
+  it('should update username from ajax response', () => {
+    const mockResponse = {
+      response: [{ name: 'Ervin Howell' }],
+    }
+    vi.spyOn(rxjsAjax, 'ajax').mockReturnValue(of(mockResponse) as any)
 
-    })
+    component.showUserName()
 
-    // Demonstrates fakeAsync/flush approach for timer-based async code (intentionally skipped).
-    xit("should show username after button click - (fakeAsync)",fakeAsync(()=>{
-          const buttonElement:HTMLButtonElement = fixture.nativeElement.querySelector("button")
-          buttonElement.click()
-          flush()
-          expect(component.username).toBe("Ramesh Verma")
-
-    }))
-
-    // Uses waitForAsync + whenStable() to assert after pending async tasks settle.
-    it("should show username after button click - (waitForAsync)",waitForAsync(()=>{
-          const buttonElement:HTMLButtonElement = fixture.nativeElement.querySelector("button")
-          buttonElement.click()
-          fixture.whenStable().then(()=>{
-             expect(component.username).toBe("Leanne Graham")
-          })
-
-    }))
-
-
-
-
-
+    expect(component.username).toBe('Ervin Howell')
+  })
 })

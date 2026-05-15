@@ -1,26 +1,20 @@
-import { TestBed } from '@angular/core/testing';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { LoggerService } from './logger.service';
 
 describe('LoggerService', () => {
-
   let service: LoggerService;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
-    service = TestBed.inject(LoggerService);
+    service = new LoggerService();
   });
 
   it('should log the message', () => {
-
-    spyOn(console, 'log');
-
+    const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
     const message = 'angular unit testing';
 
     service.log(message);
 
-    expect(console.log).toHaveBeenCalledTimes(1);
-
-    expect(console.log)
-      .toHaveBeenCalledWith(`LOGGER LOG:${message}`);
+    expect(logSpy).toHaveBeenCalledTimes(1);
+    expect(logSpy).toHaveBeenCalledWith(`LOGGER LOG:${message}`);
   });
 });

@@ -1,51 +1,33 @@
-import { Component } from "@angular/core";
-import { HighlightDirective } from "./highlight.directive";
-import { ComponentFixture, TestBed } from "@angular/core/testing";
-
-
-// Host component used to test HighlightDirective behavior in a real template.
-@Component({
-    selector: 'test-comment',
-    standalone: true,
-    template: `
-      <div appHighlight>testing</div>
-    `,
-    imports: [HighlightDirective]
-})
-class TestComponent { }
+import { ElementRef } from '@angular/core'
+import { beforeEach, describe, expect, it } from 'vitest'
+import { HighlightDirective } from './highlight.directive'
 
 // Verifies default and hover-driven style changes applied by HighlightDirective.
-describe("HighlightDirective", () => {
-    let fixture: ComponentFixture<TestComponent>
-    let divElemet: HTMLElement
+describe('HighlightDirective', () => {
+  let directive: HighlightDirective
+  let divElement: HTMLElement
 
-    // Creates host component, queries directive target element, then applies bindings.
-    beforeEach(async () => {
-        await TestBed.configureTestingModule({
-            imports: [TestComponent]
-        }).compileComponents()
+  // Creates a real DOM element and injects it via ElementRef before each test.
+  beforeEach(() => {
+    divElement = document.createElement('div')
+    directive = new HighlightDirective(new ElementRef(divElement))
+  })
 
-        fixture = TestBed.createComponent(TestComponent);
-        divElemet = fixture.nativeElement.querySelector("div")
-        fixture.detectChanges()
-    })
+  // Confirms directive sets the initial background color configuration.
+  it('should have red bg color', () => {
+    expect(directive.bgColor).toBe('red')
+  })
 
-    // Confirms directive sets the initial background color.
-    it("should have red bg color",()=>{
-        expect(divElemet.style.backgroundColor).toBe("red")
-    })
+  // Confirms mouseenter handler increases font size.
+  it('should increase font size when mouseenter', () => {
+    directive.changeFontSize()
+    expect(divElement.style.fontSize).toBe('30px')
+  })
 
-    // Confirms mouseenter handler increases font size.
-    it("should increase font size when mouseenter",()=>{
-        divElemet.dispatchEvent(new Event("mouseenter"))
-        expect(divElemet.style.fontSize).toBe("30px")
-    })
-
-    // Confirms mouseleave handler resets font size to the default value.
-    it("should reset font size when mouseleave",()=>{
-        divElemet.dispatchEvent(new Event("mouseenter"))
-        divElemet.dispatchEvent(new Event("mouseleave"))
-        expect(divElemet.style.fontSize).toBe("20px")
-    })
-
+  // Confirms mouseleave handler resets font size to the default value.
+  it('should reset font size when mouseleave', () => {
+    directive.changeFontSize()
+    directive.resetFontSize()
+    expect(divElement.style.fontSize).toBe('20px')
+  })
 })

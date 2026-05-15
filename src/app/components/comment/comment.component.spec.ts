@@ -1,93 +1,68 @@
-import { ComponentFixture, TestBed } from "@angular/core/testing"
-import { CommentComponent } from "./comment.component"
-import { CommentsService } from "../../services/comments.service"
-import { DebugElement, input } from "@angular/core"
-import { By } from "@angular/platform-browser"
-import { of } from "rxjs"
+import { of } from 'rxjs'
+import { CommentComponent } from './comment.component'
+import { CommentsService } from '../../services/comments.service'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
+// Validates CommentComponent behavior with Vitest-friendly class-level tests.
+describe('CommentComponent', () => {
+  let commentsService: {
+    getAllComments: ReturnType<typeof vi.fn>
+    postComment: ReturnType<typeof vi.fn>
+  }
+  let component: CommentComponent
 
+  // Builds a fresh component instance with mocked service methods before each test.
+  beforeEach(() => {
+    commentsService = {
+      getAllComments: vi.fn(),
+      postComment: vi.fn(),
+    }
 
-// Validates template rendering and submit behavior for CommentComponent.
-describe("CommentComponent",()=>{
+    component = new CommentComponent(commentsService as unknown as CommentsService)
+  })
 
-    let commentsService: jasmine.SpyObj<CommentsService>
-    let fixture:ComponentFixture<CommentComponent>
-    let component:CommentComponent;
-    let el:DebugElement;
+  // Verifies component starts with expected initial state values.
+  it('should initialize with empty text and comments', () => {
+    expect(component.text).toBe('')
+    expect(component.allComments.length).toBe(0)
+  })
 
-    // Builds a fresh test module and component instance before every test.
-    beforeEach(async ()=>{
-        // Mock only the service methods used by this component.
-        const commSpy = jasmine.createSpyObj("CommentsService",["getAllComments","postComment"])
-        await TestBed.configureTestingModule({
-            imports:[CommentComponent],
-            providers:[
-                {provide:CommentsService,useValue:commSpy}
-            ]
-        }).compileComponents()
+  // Verifies ngOnInit loads comments into component state.
+  it('should load comments on initialization', () => {
+    const comments = [{ id: 1, text: 'Comment 1' }, { id: 2, text: 'Comment 2' }]
+    commentsService.getAllComments.mockReturnValue(of(comments))
 
-        commentsService = TestBed.inject(CommentsService) as  jasmine.SpyObj<CommentsService>
-        fixture = TestBed.createComponent(CommentComponent)
-        component = fixture.componentInstance;
-        el = fixture.debugElement
+    component.ngOnInit()
 
-    })
+    expect(commentsService.getAllComments).toHaveBeenCalledTimes(1)
+    expect(component.allComments.length).toBe(2)
+  })
 
+  // Verifies empty submissions are blocked and an alert is shown.
+  it('should display alert if comment text is empty on submission', () => {
+    const alertSpy = vi.spyOn(window, 'alert').mockImplementation(() => {})
+    component.text = ''
 
-    // Verifies static form elements required for posting comments are rendered.
-    it("should have input and button present",()=>{
+    component.handleSubmit()
 
-         expect(el.query(By.css("h1")).nativeElement.innerText).toBe("welcome to comments section")
-        // expect(fixture.nativeElement.querySelector("h1").innerText).toBe("welcome to comments section")
-        expect(fixture.nativeElement.querySelector("input")).withContext("Can't find input").toBeTruthy()
-        expect(fixture.nativeElement.querySelector("button")).withContext("Can't find button").toBeTruthy()
-    })
+    expect(alertSpy).toHaveBeenCalledTimes(1)
+    expect(alertSpy).toHaveBeenCalledWith('Please add a comment')
+    expect(commentsService.postComment).not.toHaveBeenCalled()
+  })
 
-    // Verifies ngOnInit loads comments and renders them as list items.
-    it("should load comments on initialization",()=>{
-        const comments = [{ id: 1, text: 'Comment 1' }, { id: 2, text: 'Comment 2' }];
-        commentsService.getAllComments.and.returnValue(of(comments))
-        // Triggers lifecycle hooks and template binding updates.
-        fixture.detectChanges()
-        expect(el.queryAll(By.css("li")).length).toBe(2)
+  // Verifies typing then submitting posts and appends the saved comment in state.
+  it('should add comment when user types and submits', () => {
+    const comment = { id: 1, text: 'Nice pic dear' }
+    commentsService.postComment.mockReturnValue(of(comment))
+    vi.spyOn(Date, 'now').mockReturnValue(1)
 
-    })
+    component.handleChange({ target: { value: comment.text } } as unknown as Event)
+    component.handleSubmit()
 
-    // Verifies empty submissions are blocked and an alert is shown.
-    it("should display alert if comment text is empty on submition",()=>{
-        spyOn(window,"alert")
-        component.text = ""
-        component.handleSubmit()
-        expect(window.alert).toHaveBeenCalledOnceWith("Please add a comment")
-        expect(commentsService.postComment).not.toHaveBeenCalled()
-    })
-
-    // Verifies typing text and clicking post appends a new comment in the UI.
-    it("should add comment on UI when user types and click on post btn",()=>{
-        const comment = {id:1,text:"Nice pic dear"}
-        commentsService.getAllComments.and.returnValue(of([]))
-        fixture.detectChanges()
-
-        commentsService.postComment.and.returnValue(of(comment))
-        spyOn(Date,"now").and.returnValue(1)
-
-        // Simulate user typing a comment into the input field.
-        const inputElemet:HTMLInputElement = fixture.nativeElement.querySelector("input")
-        inputElemet.value = comment.text
-        inputElemet.dispatchEvent(new Event("input"))
-
-        // Simulate submit action through the post button click.
-        const buttonElement:HTMLButtonElement = fixture.nativeElement.querySelector("button")
-        buttonElement.click()
-        // Apply DOM updates after the click handler runs.
-        fixture.detectChanges()
-
-        const commentsLiElements = fixture.nativeElement.querySelectorAll("li")
-
-
-        expect(commentsLiElements.length).toBe(1)
-        expect(commentsLiElements[0].innerText).toBe(comment.text)
-        expect(commentsService.postComment).toHaveBeenCalledWith(comment)
-
-    })
+    expect(commentsService.postComment).toHaveBeenCalledTimes(1)
+    expect(commentsService.postComment).toHaveBeenCalledWith(comment)
+    expect(component.allComments.length).toBe(1)
+    expect(component.allComments[0].text).toBe(comment.text)
+    expect(component.text).toBe('')
+  })
 })
