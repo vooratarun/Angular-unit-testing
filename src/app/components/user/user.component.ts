@@ -4,11 +4,10 @@ import { HighlightDirective } from '../../directives/highlight.directive';
 import { ajax } from 'rxjs/ajax';
 
 @Component({
-  selector: 'app-user',
-  standalone: true,
-  imports: [FormatMobPipe,HighlightDirective],
-  templateUrl: './user.component.html',
-  styleUrl: './user.component.css'
+    selector: 'app-user',
+    imports: [FormatMobPipe, HighlightDirective],
+    templateUrl: './user.component.html',
+    styleUrl: './user.component.css'
 })
 export class UserComponent {
    username = ""
