@@ -37,13 +37,10 @@ export class CommentComponent implements OnInit {
       this.text=""
     })
   }
-  
+
   loadComments(){
     this.commentsService.getAllComments().subscribe((data: any)=>{
       this.allComments = data
     })
   }
-
-  
-
 }
