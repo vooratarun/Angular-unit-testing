@@ -1,12 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { CommentsService } from '../../services/comments.service';
 import { HttpClient } from '@angular/common/http';
-import { CommonModule } from '@angular/common';
+
 import { Commnet } from '../../models/Comment';
 
 @Component({
     selector: 'app-comment',
-    imports: [CommonModule],
+    imports: [],
     templateUrl: './comment.component.html',
     styleUrl: './comment.component.css'
 })
