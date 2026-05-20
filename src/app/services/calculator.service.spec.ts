@@ -5,13 +5,15 @@ import {TestBed} from '@angular/core/testing'
 // Test suite for CalculatorService
 describe("CalculatorService",()=>{
     // Declare a spy object for LoggerService to mock its methods
-    let logger: jasmine.SpyObj<LoggerService>
+    let logger: jest.Mocked<LoggerService>
     let calService : CalculatorService
 
     // Runs before each test case to set up a fresh testing environment
     beforeEach(()=>{
         // Create a spy for LoggerService, mocking the 'log' method
-        const loggerSpy = jasmine.createSpyObj("LoggerService",["log"])
+        const loggerSpy = {
+            'log': jest.fn()
+        }
 
         // Configure the Angular testing module with the real CalculatorService
         // and the mocked LoggerService spy
@@ -29,7 +31,7 @@ describe("CalculatorService",()=>{
         calService = TestBed.inject(CalculatorService)
 
         // Inject the mocked LoggerService spy for assertion purposes
-        logger = TestBed.inject(LoggerService) as jasmine.SpyObj<LoggerService>
+        logger = TestBed.inject(LoggerService) as jest.Mocked<LoggerService>
     })
 
     // Test case: verifies that the add method returns the correct sum

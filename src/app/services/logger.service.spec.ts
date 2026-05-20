@@ -12,7 +12,7 @@ describe('LoggerService', () => {
 
   it('should log the message', () => {
 
-    spyOn(console, 'log');
+    jest.spyOn(console, 'log').mockImplementation(() => {});
 
     const message = 'angular unit testing';
 

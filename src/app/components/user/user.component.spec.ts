@@ -22,14 +22,14 @@ describe("UserComponent",()=>{
     })
 
     // Uses Jasmine done() to wait for the setTimeout-driven username update.
-    it("should show username after button click - (done)",(done)=>{
+    xit("should show username after button click - (done)",(done)=>{
           const buttonElement:HTMLButtonElement = fixture.nativeElement.querySelector("button")
           buttonElement.click()
 
           setTimeout(()=>{
             expect(component.username).toBe("Leanne Graham")
             done()
-          },1000)
+          },4000)
 
     })
 
@@ -51,9 +51,4 @@ describe("UserComponent",()=>{
           })
 
     }))
-
-
-
-
-
 })

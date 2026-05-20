@@ -6,6 +6,8 @@ import { API_URL } from "../utils/resources";
 import COMMENTS_DATA from '../../../db.json'
 
 
+
+
 // Covers HTTP behavior of CommentsService using mocked backend requests.
 describe("CommentService", () => {
     let commService: CommentsService;
@@ -35,7 +37,7 @@ describe("CommentService", () => {
         commService.getAllComments().subscribe((allcomments: any) => {
             // Validate that the subscriber receives exactly two records.
             expect(allcomments).toBeTruthy()
-            expect(allcomments.length).withContext("should have 2 items").toBe(2)
+            expect(allcomments.length).toBe(2)
         })
 
         const req = httpTesting.expectOne(`${API_URL}/comments`)

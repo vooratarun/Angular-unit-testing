@@ -40,7 +40,7 @@ describe("NavComponent", () => {
 
     // Ensures both configured navigation links are rendered with expected href values.
     it('Should have 2 routes', () => {
-        expect(routerLinks.length).withContext('should have 2 routerLinks').toBe(2);
+        expect(routerLinks.length).toBe(2);
         expect(routerLinks[0].href).toBe('/');
         expect(routerLinks[1].href).toBe('/about');
     });
