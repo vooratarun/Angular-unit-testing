@@ -25,6 +25,7 @@
     "zone.js": "~0.14.3"
   },
   "devDependencies": {
+    "@analogjs/platform": "^1.13.0",
     "@angular-devkit/build-angular": "^17.1.2",
     "@angular/cli": "^17.1.2",
     "@angular/compiler-cli": "^17.1.0",
