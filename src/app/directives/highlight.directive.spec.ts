@@ -6,7 +6,6 @@ import { ComponentFixture, TestBed } from "@angular/core/testing";
 // Host component used to test HighlightDirective behavior in a real template.
 @Component({
     selector: 'test-comment',
-    standalone: true,
     template: `
       <div appHighlight>testing</div>
     `,

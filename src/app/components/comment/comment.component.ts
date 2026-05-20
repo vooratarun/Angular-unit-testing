@@ -5,11 +5,10 @@ import { CommonModule } from '@angular/common';
 import { Commnet } from '../../models/Comment';
 
 @Component({
-  selector: 'app-comment',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './comment.component.html',
-  styleUrl: './comment.component.css'
+    selector: 'app-comment',
+    imports: [CommonModule],
+    templateUrl: './comment.component.html',
+    styleUrl: './comment.component.css'
 })
 export class CommentComponent implements OnInit {
   allComments:Commnet[] = []
