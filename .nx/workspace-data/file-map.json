@@ -1,0 +1,216 @@
+{
+  "version": "6.0",
+  "nxVersion": "21.6.11",
+  "pathMappings": {},
+  "nxJsonPlugins": [],
+  "fileMap": {
+    "projectFileMap": {
+      "test-new-prep": [
+        {
+          "file": ".editorconfig",
+          "hash": "6686520031028425313"
+        },
+        {
+          "file": ".gitignore",
+          "hash": "13044518069027839699"
+        },
+        {
+          "file": "README.md",
+          "hash": "5902219032944802022"
+        },
+        {
+          "file": "angular.json",
+          "hash": "9857904306846167305"
+        },
+        {
+          "file": "db.json",
+          "hash": "3249903350057171915"
+        },
+        {
+          "file": "package-lock.json",
+          "hash": "3957298600571777348"
+        },
+        {
+          "file": "package.json",
+          "hash": "5616514326029088166",
+          "deps": [
+            "npm:@analogjs/platform",
+            "npm:@angular/build",
+            "npm:@angular/cli",
+            "npm:@angular/compiler-cli",
+            "npm:@types/jasmine",
+            "npm:jasmine-core",
+            "npm:karma",
+            "npm:karma-chrome-launcher",
+            "npm:karma-coverage",
+            "npm:karma-jasmine",
+            "npm:karma-jasmine-html-reporter",
+            "npm:typescript",
+            "npm:@angular/animations",
+            "npm:@angular/common",
+            "npm:@angular/compiler",
+            "npm:@angular/core",
+            "npm:@angular/forms",
+            "npm:@angular/platform-browser",
+            "npm:@angular/platform-browser-dynamic",
+            "npm:@angular/router",
+            "npm:json-server",
+            "npm:rxjs",
+            "npm:tslib",
+            "npm:zone.js"
+          ]
+        },
+        {
+          "file": "src/app/app.component.css",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "src/app/app.component.html",
+          "hash": "2136120427925605357"
+        },
+        {
+          "file": "src/app/app.component.ts",
+          "hash": "17681389570104205489"
+        },
+        {
+          "file": "src/app/app.config.ts",
+          "hash": "2298533909434537203"
+        },
+        {
+          "file": "src/app/app.routes.ts",
+          "hash": "3894995306692635965"
+        },
+        {
+          "file": "src/app/components/comment/comment.component.css",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "src/app/components/comment/comment.component.html",
+          "hash": "18444498696438238529"
+        },
+        {
+          "file": "src/app/components/comment/comment.component.spec.ts",
+          "hash": "17200760699784535317"
+        },
+        {
+          "file": "src/app/components/comment/comment.component.ts",
+          "hash": "9535634983943141254"
+        },
+        {
+          "file": "src/app/components/nav/nav.component.css",
+          "hash": "13439211564793757075"
+        },
+        {
+          "file": "src/app/components/nav/nav.component.html",
+          "hash": "16199239397624787661"
+        },
+        {
+          "file": "src/app/components/nav/nav.component.ts",
+          "hash": "13570296605580368951"
+        },
+        {
+          "file": "src/app/components/nav/nav.componet.spec.ts",
+          "hash": "1933156087387336217"
+        },
+        {
+          "file": "src/app/components/user/user.component.css",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "src/app/components/user/user.component.html",
+          "hash": "11391160240627250890"
+        },
+        {
+          "file": "src/app/components/user/user.component.spec.ts",
+          "hash": "9772618790326170488"
+        },
+        {
+          "file": "src/app/components/user/user.component.ts",
+          "hash": "527113665410505871"
+        },
+        {
+          "file": "src/app/directives/highlight.directive.spec.ts",
+          "hash": "14415987756905773938"
+        },
+        {
+          "file": "src/app/directives/highlight.directive.ts",
+          "hash": "1543360499770032140"
+        },
+        {
+          "file": "src/app/models/Comment.ts",
+          "hash": "6995901897624973701"
+        },
+        {
+          "file": "src/app/pipes/format-mob.pipe.spec.ts",
+          "hash": "16581654776169884365"
+        },
+        {
+          "file": "src/app/pipes/format-mob.pipe.ts",
+          "hash": "14131925770638864046"
+        },
+        {
+          "file": "src/app/services/calculator.service.spec.ts",
+          "hash": "10282064432523088485"
+        },
+        {
+          "file": "src/app/services/calculator.service.ts",
+          "hash": "12513632696602930253"
+        },
+        {
+          "file": "src/app/services/comments.service.spec.ts",
+          "hash": "16274314231935965714"
+        },
+        {
+          "file": "src/app/services/comments.service.ts",
+          "hash": "17530418065875886725"
+        },
+        {
+          "file": "src/app/services/logger.service.spec.ts",
+          "hash": "9946820630243636257"
+        },
+        {
+          "file": "src/app/services/logger.service.ts",
+          "hash": "11392533516839010523"
+        },
+        {
+          "file": "src/app/utils/resources.ts",
+          "hash": "17513833993765173091"
+        },
+        {
+          "file": "src/assets/.gitkeep",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "src/favicon.ico",
+          "hash": "3988961587069885523"
+        },
+        {
+          "file": "src/index.html",
+          "hash": "17366351430101841"
+        },
+        {
+          "file": "src/main.ts",
+          "hash": "16551689192967808772"
+        },
+        {
+          "file": "src/styles.css",
+          "hash": "1246068555784177336"
+        },
+        {
+          "file": "tsconfig.app.json",
+          "hash": "17337579397915052279"
+        },
+        {
+          "file": "tsconfig.json",
+          "hash": "11290368041808339116"
+        },
+        {
+          "file": "tsconfig.spec.json",
+          "hash": "15575553540147145788"
+        }
+      ]
+    },
+    "nonProjectFiles": []
+  },
+  "externalNodesHash": "2835141553555183336"
+}
